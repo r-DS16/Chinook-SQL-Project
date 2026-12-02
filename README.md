@@ -102,6 +102,6 @@ The supplied `customer` table does not include age or gender, so demographic ana
 ## Author
 
 **Rayan Dutt Sahu**  
-Aspiring Data Analyst · Bachelors in Computer Applications in Data Science
+*Aspiring Data Analyst · Bachelors in Computer Applications in Data Science*
 
 [LinkedIn](https://linkedin.com/in/r-ds-05071216r/) · [GitHub](https://github.com/r-DS16)
