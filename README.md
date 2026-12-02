@@ -1,104 +1,107 @@
-# Chinook SQL Analytics Project
+<div align="center">
 
-![Chinook database schema](assets/database_schema.jpeg)
+# Chinook Music Store
 
-## Overview
+### SQL project · data-driven analysis · commercial recommendations
 
-This project presents an end-to-end SQL analysis of the **Chinook digital music store**. It explores the store’s catalog, customers, invoices, regional revenue, genre performance, purchasing behavior, customer churn, product affinity, and customer lifetime value.
+<img src="assets/chinook-cover.png" alt="Chinook Music Store SQL project cover" width="100%" />
 
-The analysis was completed using **MySQL 8.0 / MySQL Workbench** and is designed as a portfolio-ready demonstration of practical relational analytics, business questioning, and decision-oriented SQL.
+**A MySQL 8 analysis of catalog demand, customer value, regional performance, retention risk, and product affinity.**
 
-## Business Problem
+[View the presentation](docs/Rayan_Chinook_Presentation.pptx) · [View the SQL](sql/chinook_template.sql) · [View the task workbook](docs/Tasks-Chinook.docx)
 
-Working as a data analyst for Chinook, the objective is to translate transactional music-sales data into clear commercial decisions:
+</div>
 
-- Which genres, artists, and albums should receive advertising priority?
-- Which regions and customer segments generate the most value?
-- How can Chinook increase basket size through recommendations and bundles?
-- Which customers are cooling or at risk of churn?
-- How can purchase history support retention and lifetime-value strategies?
+---
 
-## Key Findings
+## The executive story
 
-- The dataset contains **59 customers across 24 countries**, with **614 invoices** spanning January 2017 through December 2020.
-- The catalog contains approximately **3,503 tracks across 347 albums and 25 genres**.
-- The USA is the largest customer and revenue market, with **13 customers** and approximately **USD 523.06** in revenue in the supplied analysis.
-- **Rock** is the leading USA genre, representing approximately **53.4% of USA sales** in the project analysis.
-- International demand supports localized merchandising: **Rock** leads broad non-USA revenue, while **Latin**, **Metal**, and **Alternative** provide regional and cross-selling opportunities.
-- The analysis identifies **37.3% churn** using a 180-day inactivity threshold and recommends win-back campaigns before customers cross that boundary.
-- Basket and affinity analysis supports cross-genre merchandising, especially combinations such as **Rock + Metal** and **Rock + Alternative**.
+Chinook is not simply a catalogue-sales problem. It is a decision problem across **acquisition, retention, and monetization**. This project turns the Chinook relational database into an actionable commercial view: where demand is concentrated, which products deserve promotion, which customers are cooling, and how recommendations can increase basket size.
 
-## Strategic Recommendations
+The analysis uses **MySQL 8.0 / MySQL Workbench**, combining data-quality checks, multi-table joins, CTEs, window functions, date logic, customer segmentation, and market-basket analysis.
 
-1. **Prioritize high-converting USA genres** by focusing advertising on Rock and Alternative catalogues and promoting their strongest albums.
-2. **Deploy automated win-back campaigns** around day 90 so that cooling customers can be re-engaged before reaching the 180-day churn threshold.
-3. **Launch cross-genre bundles and checkout recommendations** to increase the average number of tracks per order beyond the observed basket-size benchmark.
-4. **Localize international merchandising** around country-level genre preferences, including Latin-focused campaigns in Brazil and Portugal and Jazz opportunities in Austria.
-5. **Use customer lifetime-value and risk profiles** to distinguish high-value loyal customers from customers with declining recency, frequency, or monetary contribution.
+## At a glance
 
-## Analytical Coverage
+| 59 customers | 24 countries | 614 invoices | 3,503 tracks |
+|:---:|:---:|:---:|:---:|
+| customer profiles | global footprint | four-year transactions | 347 albums · 25 genres |
 
-The SQL work answers objective and subjective business questions across the following areas:
+**Coverage:** January 2017 – December 2020  ·  **Core lens:** acquisition · retention · monetization
 
-- Data-quality checks for duplicate keys and NULL values
-- Top-selling tracks, artists, albums, and genres in the USA
-- Customer demographics and geographic distribution
-- Revenue and invoice counts by country, state, and city
-- Top five customers by revenue within each country
-- Favorite track identification for each customer
-- Purchase frequency, basket size, average order value, and tenure
-- Churn measurement using relative purchase-date thresholds
-- Genre share and genre ranking in the USA
-- Customers purchasing from multiple genres
-- Customers inactive during the last three months
-- International genre comparisons
-- Album promotion recommendations
-- Product-affinity and market-basket analysis
-- Regional sales and churn comparison
-- Customer risk profiling and projected one-year CLV
-- Promotional measurement, experimentation, and retention strategy
-- Schema extension using `ALTER TABLE`
+## What the analysis says
 
-## SQL Techniques Demonstrated
+### 01 — Focus the domestic engine
 
-- Common Table Expressions (`WITH` clauses)
-- Window functions including `DENSE_RANK()` and `ROW_NUMBER()`
-- Multi-table joins and invoice-line analysis
-- Self-joins for product-affinity analysis
-- Aggregations using `SUM()`, `COUNT()`, and `COUNT(DISTINCT)`
-- NULL handling with `COALESCE()` and `CASE WHEN`
-- Date logic using `DATEDIFF()`, `DATE_SUB()`, and dynamic date anchors
-- RFM-style customer segmentation
-- Revenue share and country-level benchmarking
-- Validation of primary keys, missing values, and business-level duplicates
+The USA is the largest customer market, with **13 customers** and approximately **USD 523.06** in analysed revenue. **Rock contributes roughly 53.4% of USA sales**, making it the clearest starting point for advertising and catalogue merchandising. Alternative releases provide a strong adjacent opportunity.
 
-## Repository Structure
+### 02 — Localize international growth
+
+Outside the USA, Rock remains the broadest revenue driver, while **Latin, Metal, and Alternative** reveal opportunities for regional campaigns and genre bundles. The commercial implication is straightforward: use the global catalogue, but do not use one global offer.
+
+### 03 — Protect valuable customers early
+
+Using a 180-day inactivity boundary, the analysis identifies a **37.3% churn rate**. A practical response is to trigger a “We Miss You” intervention around day 90, while recency is still recoverable, rather than waiting until the customer is fully inactive.
+
+### 04 — Grow the basket, not only the customer count
+
+Invoice-line self-joins uncover genres and albums that are purchased together. This supports checkout recommendations, multi-genre bundles, and album-level promotion designed to move customers beyond the observed basket-size benchmark of approximately **7.8 tracks**.
+
+## Recommended commercial actions
+
+| Priority | Action | Why it matters |
+|---|---|---|
+| **01** | Promote the USA Rock catalogue and adjacent Alternative releases | Concentrate spend where conversion potential is clearest. |
+| **02** | Launch automated 90-day win-back journeys | Re-engage customers before the 180-day churn boundary. |
+| **03** | Build Rock + Metal and Rock + Alternative bundles | Turn product affinity into higher basket size. |
+| **04** | Curate country-specific catalogues | Match regional demand instead of pushing one universal offer. |
+| **05** | Segment customers by recency, frequency, monetary value, and tenure | Protect high-LTV customers and prioritize recovery spend. |
+
+## Analytical workflow
+
+**Schema exploration → data audit → descriptive modelling → ranking and segmentation → affinity analysis → churn and CLV recommendations**
+
+The SQL answers objective and subjective questions across customer geography, country and city revenue, top customers, top tracks, genre share, customer purchasing behaviour, churn, international markets, recommended albums, product affinity, regional risk, and one-year customer lifetime value.
+
+### Techniques demonstrated
+
+- CTEs and modular multi-stage queries
+- `DENSE_RANK()` and `ROW_NUMBER()` for within-market ranking
+- Multi-table joins across customers, invoices, invoice lines, tracks, albums, artists, and genres
+- Self-joins for product-affinity and market-basket analysis
+- `COALESCE()`, `CASE WHEN`, `COUNT(DISTINCT)`, and revenue-share calculations
+- `DATEDIFF()`, `DATE_SUB()`, and dynamic date anchors for recency and churn
+- RFM-style customer profiles and projected one-year CLV
+- Primary-key, duplicate, and NULL-value validation
+
+## Data model
+
+The original relational schema is included for reference below. It maps the 11-table Chinook model used throughout the analysis.
+
+<p align="center">
+  <img src="assets/database_schema.jpeg" alt="Chinook relational database schema" width="85%" />
+</p>
+
+## Repository contents
 
 ```text
 ├── assets/
-│   └── database_schema.jpeg       # Chinook relational database schema
+│   ├── chinook-cover.png          # Rendered front page from the project presentation
+│   └── database_schema.jpeg       # Chinook relational schema
 ├── docs/
 │   ├── Rayan_Chinook_Presentation.pptx
 │   └── Tasks-Chinook.docx         # Full task sheet and SQL answers
 ├── sql/
 │   └── chinook_template.sql       # Completed SQL analysis template
-└── README.md                      # Project documentation
+└── README.md                      # Project landing page
 ```
 
-## Dataset Notes and Limitations
+## Important limitations
 
-The supplied customer table does not include age or gender fields, so demographic analysis is limited to geography and available customer attributes. NULL values in fields such as company, state, postal code, fax, composer, and track metadata should be handled contextually rather than automatically discarded. The churn and CLV calculations use transparent date thresholds and should be recalibrated when the store receives newer transactions.
-
-## Tools
-
-- MySQL 8.0
-- MySQL Workbench
-- SQL CTEs, joins, window functions, aggregations, and date functions
-- Microsoft PowerPoint and Word for presentation and task documentation
+The supplied `customer` table does not include age or gender, so demographic analysis is limited to geography and available customer attributes. NULL values in fields such as company, state, postal code, fax, composer, and track metadata should be handled contextually rather than automatically discarded. Churn and CLV thresholds are explicit analytical assumptions and should be recalibrated as newer transactions arrive.
 
 ## Author
 
 **Rayan Dutt Sahu**  
-Aspiring Data Analyst | Bachelors in Computer Applications in Data Science
+Aspiring Data Analyst · Bachelors in Computer Applications in Data Science
 
 [LinkedIn](https://linkedin.com/in/r-ds-05071216r/) · [GitHub](https://github.com/r-DS16)
